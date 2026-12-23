@@ -188,7 +188,7 @@ async function send(method: string, input: string, runtime: ApiRuntime, payload?
     controller.abort();
   }
 }
-async function apply(plan: PlannedWrite, grant: WriteGrant, runtime: ApiRuntime, bytes?: Buffer): Promise<unknown | null> {
+async function apply(plan: PlannedWrite, grant: WriteGrant, runtime: ApiRuntime, bytes?: Buffer<ArrayBuffer>): Promise<unknown | null> {
   let sending = false;
   try {
     assertGrant(plan, grant);
@@ -246,7 +246,7 @@ export function write(plan: PlannedJsonWrite, grant: WriteGrant, runtime: ApiRun
 export function remove(plan: PlannedDelete, grant: WriteGrant, runtime: ApiRuntime): Promise<unknown | null> {
   return apply(plan, grant, runtime);
 }
-export function upload(plan: PlannedUpload, grant: WriteGrant, bytes: Buffer, runtime: ApiRuntime): Promise<unknown> {
+export function upload(plan: PlannedUpload, grant: WriteGrant, bytes: Buffer<ArrayBuffer>, runtime: ApiRuntime): Promise<unknown> {
   return apply(plan, grant, runtime, bytes);
 }
 export function read(path: ReadPath, query: URLSearchParams, runtime: ApiRuntime): Promise<unknown> {
